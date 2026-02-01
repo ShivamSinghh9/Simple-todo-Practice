@@ -1,43 +1,58 @@
-import React, { useState } from 'react'
+import { useState } from "react";
 
 const Todo = () => {
+  const [task, setTask] = useState("");
+  const [allusers, setAllusers] = useState([]);
 
-  const [task, setTask] = useState("")
-  const [tasks, setTasks] = useState([])
+  const submitHandler = (e) => {
+    e.preventDefault();
+    setAllusers([...allusers, task]);
+    setTask("");
+    console.log(task);
+  };
 
-  const handleAdd = () =>{
-    if(task.trim==="") return;
-    setTasks([...tasks, task]);
-    setTask("")
-  }
-
+  const deleteHandler = (index) => {
+    const updatedUsers = allusers.filter((_, i) => i !== index);
+    setAllusers(updatedUsers);
+  };
 
   return (
-    <div className='todomain font-sans'>
+    <div className="container">
       <div className="content">
         <div className="heading">
-          <h1 className='text-3xl'>To Do List</h1>
+          <h1>To Do List</h1>
         </div>
-        <div className='input'>
-          <input type="text" placeholder='Add New Task'
-          value={task}
-          onChange={(e)=>setTask(e.target.value)}
+        <form
+          onSubmit={(e) => {
+            submitHandler(e);
+          }}
+        >
+          <input
+            type="text"
+            placeholder="Enter new task"
+            required
+            value={task}
+            onChange={(e) => {
+              setTask(e.target.value);
+            }}
           />
-          <button onClick={handleAdd}>ADD</button>
+          <button>ADD</button>
+        </form>
+        <div className="task-list">
+          {allusers.map((elem, idx) => {
+            return (
+              <div key={idx} className="content2">
+                <h1>{elem}</h1>
+                <button onClick={()=>{
+                  deleteHandler(idx)
+                }}>DELETE</button>
+              </div>
+            );
+          })}
         </div>
-        <ul className="mt-5 w-full">
-          {tasks.map((item, index) => (
-            <li
-              key={index}
-              className="bg-white p-3 rounded-xl mb-2 flex justify-between"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Todo
+export default Todo;
